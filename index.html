@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Contacto</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* --- Barra de navegación fija --- */
+        nav {
+            background-color: #333;
+            padding: 10px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav ul li a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- Botón menú hamburguesa --- */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            position: absolute;
+            right: 20px;
+            top: 12px;
+        }
+
+        .menu-toggle div {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 4px 0;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                display: none; /* oculto por defecto */
+                background-color: #333;
+                text-align: center;
+                padding: 10px 0;
+            }
+
+            nav ul li {
+                margin: 10px 0;
+            }
+
+            nav ul.show {
+                display: flex; /* se muestra al hacer clic */
+            }
+
+            .menu-toggle {
+                display: flex; /* aparece el botón hamburguesa */
+            }
+        }
+
+        /* --- Header con título --- */
+        header {
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 60px; /* espacio por la navbar fija */
+        }
+
+        main {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        form {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 400px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            background-color: #4CAF50;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: #333;
+            color: white;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra de navegación fija -->
+    <nav>
+        <div class="menu-toggle" id="menu-toggle">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <ul id="menu">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="#formulario">Contacto</a></li>
+            <li><a href="#info">Acerca de</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+        </ul>
+    </nav>
+
+    <!-- Encabezado -->
+    <header>
+        <h1>Formulario de Contacto</h1>
+    </header>
+
+    <!-- Contenido principal -->
+    <main>
+        <form id="formulario" action="#" method="post">
+            <!-- Imagen decorativa -->
+            <img src="https://picsum.photos/400/150" alt="Imagen decorativa contacto">
+
+            <!-- Nombre -->
+            <label for="nombre">Nombre Completo:</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre..." required>
+
+            <!-- Correo -->
+            <label for="email">Correo Electrónico:</label>
+            <input type="email" id="email" name="email" placeholder="ejemplo@mail.com" required>
+
+            <!-- Teléfono -->
+            <label for="telefono">Teléfono:</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="11-2345-6789">
+
+            <!-- Motivo -->
+            <label for="motivo">Motivo de Contacto:</label>
+            <select id="motivo" name="motivo" required>
+                <option value="">Seleccione...</option>
+                <option value="consulta">Consulta</option>
+                <option value="soporte">Soporte</option>
+                <option value="sugerencia">Sugerencia</option>
+            </select>
+
+            <!-- Mensaje -->
+            <label for="mensaje">Mensaje:</label>
+            <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
+
+            <!-- Botón -->
+            <button type="submit">Enviar</button>
+        </form>
+    </main>
+
+    <!-- Pie de página -->
+    <footer id="info">
+        <p>&copy; 2025 - Mi Formulario de Contacto</p>
+    </footer>
+
+    <!-- Script para el menú hamburguesa -->
+    <script>
+        const toggle = document.getElementById('menu-toggle');
+        const menu = document.getElementById('menu');
+
+        toggle.addEventListener('click', () => {
+            menu.classList.toggle('show');
+        });
+    </script>
+</body>
+</html>
